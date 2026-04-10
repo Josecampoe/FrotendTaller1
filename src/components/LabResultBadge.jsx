@@ -8,7 +8,7 @@ export default function LabResultBadge({ test }) {
     ? 'bg-yellow-100 text-yellow-700 border-yellow-300'
     : 'bg-red-100 text-red-700 border-red-300'
 
-  const label = isNormal ? 'NORMAL' : isLow ? 'BAJO' : 'ALTO'
+  const label = isNormal ? 'NORMAL' : isLow ? 'LOW' : 'HIGH'
 
   return (
     <div className="flex items-center justify-between p-3 border rounded-lg bg-white">
