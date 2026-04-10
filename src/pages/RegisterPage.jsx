@@ -53,14 +53,18 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-blue-100 flex items-center justify-center px-4 py-8">
-      <div className="bg-white rounded-2xl shadow-lg p-8 w-full max-w-lg">
+    <div className="min-h-screen bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 flex items-center justify-center px-4 py-8 relative overflow-hidden">
+      {/* Animated background */}
+      <div className="absolute top-0 left-0 w-96 h-96 bg-blue-400 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
+      <div className="absolute bottom-0 right-0 w-96 h-96 bg-indigo-400 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
+
+      <div className="bg-white rounded-3xl shadow-2xl p-8 w-full max-w-3xl relative z-10">
         <div className="flex flex-col items-center mb-6">
-          <div className="bg-blue-600 text-white rounded-full p-3 mb-3">
-            <Stethoscope size={28} />
+          <div className="bg-gradient-to-br from-blue-600 to-indigo-600 text-white rounded-2xl p-3 mb-3 shadow-lg">
+            <Stethoscope size={32} />
           </div>
-          <h1 className="text-2xl font-bold text-gray-800">Crear Cuenta</h1>
-          <p className="text-gray-500 text-sm">Regístrate como paciente</p>
+          <h1 className="text-3xl font-bold text-gray-800">Crear Cuenta</h1>
+          <p className="text-gray-500 text-sm mt-1">Regístrate como paciente</p>
         </div>
 
         <AlertMessage type="error" message={error} onClose={() => setError(null)} />
@@ -69,62 +73,67 @@ export default function RegisterPage() {
         {loadingBloodTypes ? (
           <LoadingSpinner message="Cargando formulario..." />
         ) : (
-          <form onSubmit={handleSubmit} className="mt-4 grid grid-cols-2 gap-4">
+          <form onSubmit={handleSubmit} className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-5">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Nombre</label>
+            <label className="block text-sm font-semibold text-gray-700 mb-2">Nombre</label>
             <input name="firstName" value={form.firstName} onChange={handleChange} required
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full border-2 border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100 transition-all" />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Apellido</label>
+            <label className="block text-sm font-semibold text-gray-700 mb-2">Apellido</label>
             <input name="lastName" value={form.lastName} onChange={handleChange} required
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full border-2 border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100 transition-all" />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Número de Documento</label>
+            <label className="block text-sm font-semibold text-gray-700 mb-2">Número de Documento</label>
             <input name="documentNumber" value={form.documentNumber} onChange={handleChange} required
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full border-2 border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100 transition-all" />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Teléfono</label>
+            <label className="block text-sm font-semibold text-gray-700 mb-2">Teléfono</label>
             <input name="phone" value={form.phone} onChange={handleChange} required
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full border-2 border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100 transition-all" />
           </div>
-          <div className="col-span-2">
-            <label className="block text-sm font-medium text-gray-700 mb-1">Correo Electrónico</label>
+          <div className="md:col-span-2">
+            <label className="block text-sm font-semibold text-gray-700 mb-2">Correo Electrónico</label>
             <input type="email" name="email" value={form.email} onChange={handleChange} required
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full border-2 border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100 transition-all" />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Fecha de Nacimiento</label>
+            <label className="block text-sm font-semibold text-gray-700 mb-2">Fecha de Nacimiento</label>
             <input type="date" name="birthDate" value={form.birthDate} onChange={handleChange} required
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full border-2 border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100 transition-all" />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Tipo de Sangre</label>
+            <label className="block text-sm font-semibold text-gray-700 mb-2">Tipo de Sangre</label>
             <select name="bloodType" value={form.bloodType} onChange={handleChange} required
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+              className="w-full border-2 border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100 transition-all">
               <option value="">Seleccionar</option>
               {bloodTypes.map(bt => <option key={bt} value={bt}>{bt}</option>)}
             </select>
           </div>
-          <div className="col-span-2">
-            <label className="block text-sm font-medium text-gray-700 mb-1">Contraseña</label>
+          <div className="md:col-span-2">
+            <label className="block text-sm font-semibold text-gray-700 mb-2">Contraseña</label>
             <input type="password" name="password" value={form.password} onChange={handleChange} required
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full border-2 border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100 transition-all" />
           </div>
-          <div className="col-span-2">
+          <div className="md:col-span-2">
             <button type="submit" disabled={loading}
-              className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 rounded-lg transition disabled:opacity-60">
-              {loading ? 'Registrando...' : 'Crear Cuenta'}
+              className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold py-3 rounded-xl transition-all duration-200 disabled:opacity-60 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+              {loading ? (
+                <span className="flex items-center justify-center gap-2">
+                  <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                  Registrando...
+                </span>
+              ) : 'Crear Cuenta'}
             </button>
           </div>
         </form>
         )}
 
-        <p className="text-center text-sm text-gray-500 mt-4">
+        <p className="text-center text-sm text-gray-600 mt-6">
           ¿Ya tienes cuenta?{' '}
-          <Link to="/login" className="text-blue-600 hover:underline font-medium">Inicia sesión</Link>
+          <Link to="/login" className="text-blue-600 hover:text-blue-700 font-semibold hover:underline transition-colors">Inicia sesión</Link>
         </p>
       </div>
     </div>
