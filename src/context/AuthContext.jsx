@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, useCallback } from 'react'
 import authService from '../services/AuthService.js'
+import demoService from '../services/DemoService.js'
 
 const AuthContext = createContext(null)
 
@@ -7,6 +8,7 @@ export function AuthProvider({ children }) {
   const [isAuthenticated, setIsAuthenticated] = useState(authService.isAuthenticated())
   const [patientId, setPatientId] = useState(authService.getCurrentPatientId())
   const [patientName, setPatientName] = useState(authService.getCurrentPatientName())
+  const [isDemoMode, setIsDemoMode] = useState(demoService.isActive())
   const [error, setError] = useState(null)
 
   const login = useCallback(async (documentNumber, password) => {
@@ -35,14 +37,24 @@ export function AuthProvider({ children }) {
   }, [])
 
   const logout = useCallback(() => {
+    demoService.deactivate()
     authService.logout()
     setIsAuthenticated(false)
     setPatientId(null)
     setPatientName(null)
+    setIsDemoMode(false)
+  }, [])
+
+  const enterDemoMode = useCallback(() => {
+    demoService.activate()
+    setIsAuthenticated(true)
+    setPatientId(demoService.isActive() ? localStorage.getItem('patient_id') : null)
+    setPatientName(localStorage.getItem('patient_name'))
+    setIsDemoMode(true)
   }, [])
 
   return (
-    <AuthContext.Provider value={{ isAuthenticated, patientId, patientName, login, register, logout, error, setError }}>
+    <AuthContext.Provider value={{ isAuthenticated, patientId, patientName, isDemoMode, login, register, logout, enterDemoMode, error, setError }}>
       {children}
     </AuthContext.Provider>
   )
