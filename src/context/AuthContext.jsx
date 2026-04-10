@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, useCallback } from 'react'
 import authService from '../services/AuthService.js'
-import demoService from '../services/DemoService.js'
+import demoService, { DEMO_PATIENT_ID, DEMO_PATIENT_NAME } from '../services/DemoService.js'
 
 const AuthContext = createContext(null)
 
@@ -48,8 +48,8 @@ export function AuthProvider({ children }) {
   const enterDemoMode = useCallback(() => {
     demoService.activate()
     setIsAuthenticated(true)
-    setPatientId(demoService.isActive() ? localStorage.getItem('patient_id') : null)
-    setPatientName(localStorage.getItem('patient_name'))
+    setPatientId(DEMO_PATIENT_ID)
+    setPatientName(DEMO_PATIENT_NAME)
     setIsDemoMode(true)
   }, [])
 

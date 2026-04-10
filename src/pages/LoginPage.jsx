@@ -25,7 +25,8 @@ export default function LoginPage() {
 
   const handleDemo = () => {
     enterDemoMode()
-    navigate('/dashboard')
+    // small timeout lets React flush state before navigating
+    setTimeout(() => navigate('/dashboard'), 0)
   }
 
   return (
