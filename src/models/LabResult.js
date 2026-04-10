@@ -13,8 +13,8 @@ export class LabTest {
   }
 
   get statusLabel() {
-    if (this.value < this.referenceMin) return 'BAJO'
-    if (this.value > this.referenceMax) return 'ALTO'
+    if (this.value < this.referenceMin) return 'LOW'
+    if (this.value > this.referenceMax) return 'HIGH'
     return 'NORMAL'
   }
 }
