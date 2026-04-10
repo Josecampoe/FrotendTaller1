@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext.jsx'
-import { Stethoscope, Eye } from 'lucide-react'
+import { Stethoscope } from 'lucide-react'
 import AlertMessage from '../components/AlertMessage.jsx'
 
 export default function LoginPage() {
-  const { login, enterDemoMode, error, setError } = useAuth()
+  const { login, error, setError } = useAuth()
   const navigate = useNavigate()
   const [form, setForm] = useState({ documentNumber: '', password: '' })
   const [loading, setLoading] = useState(false)
@@ -23,12 +23,6 @@ export default function LoginPage() {
     if (success) navigate('/dashboard')
   }
 
-  const handleDemo = () => {
-    enterDemoMode()
-    // small timeout lets React flush state before navigating
-    setTimeout(() => navigate('/dashboard'), 0)
-  }
-
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-blue-100 flex items-center justify-center px-4">
       <div className="bg-white rounded-2xl shadow-lg p-8 w-full max-w-md">
@@ -40,24 +34,9 @@ export default function LoginPage() {
           <p className="text-gray-500 text-sm mt-1">Portal del Paciente</p>
         </div>
 
-        {/* Demo banner */}
-        <button
-          onClick={handleDemo}
-          className="w-full mb-4 flex items-center justify-center gap-2 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-700 font-semibold py-2.5 rounded-lg transition text-sm"
-        >
-          <Eye size={18} />
-          Ver demo sin iniciar sesión
-        </button>
-
-        <div className="flex items-center gap-3 mb-4">
-          <hr className="flex-1 border-gray-200" />
-          <span className="text-xs text-gray-400">o inicia sesión</span>
-          <hr className="flex-1 border-gray-200" />
-        </div>
-
         <AlertMessage type="error" message={error} onClose={() => setError(null)} />
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="mt-4 space-y-4">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Número de Documento</label>
             <input
