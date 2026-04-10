@@ -1,8 +1,11 @@
 export default function LoadingSpinner({ message = 'Loading...' }) {
   return (
-    <div className="flex flex-col items-center justify-center py-12 gap-3">
-      <div className="w-10 h-10 border-4 border-blue-600 border-t-transparent rounded-full animate-spin" />
-      <p className="text-gray-500 text-sm">{message}</p>
+    <div className="flex flex-col items-center justify-center py-16 gap-4">
+      <div className="relative">
+        <div className="w-16 h-16 border-4 border-blue-200 rounded-full"></div>
+        <div className="w-16 h-16 border-4 border-blue-600 border-t-transparent rounded-full animate-spin absolute top-0 left-0"></div>
+      </div>
+      <p className="text-gray-600 text-sm font-medium animate-pulse">{message}</p>
     </div>
   )
 }

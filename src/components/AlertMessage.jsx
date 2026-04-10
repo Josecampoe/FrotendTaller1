@@ -1,18 +1,48 @@
+import { AlertCircle, CheckCircle, Info, AlertTriangle, X } from 'lucide-react'
+
 export default function AlertMessage({ type = 'error', message, onClose }) {
-  const styles = {
-    error: 'bg-red-50 border-red-400 text-red-700',
-    success: 'bg-green-50 border-green-400 text-green-700',
-    info: 'bg-blue-50 border-blue-400 text-blue-700',
-    warning: 'bg-yellow-50 border-yellow-400 text-yellow-700',
+  const config = {
+    error: {
+      bg: 'bg-red-50',
+      border: 'border-red-200',
+      text: 'text-red-800',
+      icon: <AlertCircle size={20} className="text-red-500" />,
+    },
+    success: {
+      bg: 'bg-green-50',
+      border: 'border-green-200',
+      text: 'text-green-800',
+      icon: <CheckCircle size={20} className="text-green-500" />,
+    },
+    info: {
+      bg: 'bg-blue-50',
+      border: 'border-blue-200',
+      text: 'text-blue-800',
+      icon: <Info size={20} className="text-blue-500" />,
+    },
+    warning: {
+      bg: 'bg-yellow-50',
+      border: 'border-yellow-200',
+      text: 'text-yellow-800',
+      icon: <AlertTriangle size={20} className="text-yellow-500" />,
+    },
   }
+
+  const style = config[type]
 
   if (!message) return null
 
   return (
-    <div className={`border-l-4 p-4 rounded flex items-start justify-between gap-2 ${styles[type]}`}>
-      <p className="text-sm">{message}</p>
+    <div className={`${style.bg} ${style.border} border-l-4 p-4 rounded-lg flex items-start gap-3 shadow-sm animate-in slide-in-from-top-2 duration-300`}>
+      {style.icon}
+      <p className={`${style.text} text-sm flex-1 font-medium`}>{message}</p>
       {onClose && (
-        <button onClick={onClose} className="text-lg leading-none font-bold opacity-60 hover:opacity-100">×</button>
+        <button
+          onClick={onClose}
+          className={`${style.text} opacity-60 hover:opacity-100 transition-opacity`}
+        >
+          <X size={18} />
+        </button>
       )}
     </div>
   )
