@@ -1,23 +1,31 @@
 import { useState, useEffect } from 'react'
 import { useAuth } from '../context/AuthContext.jsx'
 import appointmentService from '../services/AppointmentService.js'
+import configApi from '../api/ConfigApi.js'
 import LoadingSpinner from '../components/LoadingSpinner.jsx'
 import AlertMessage from '../components/AlertMessage.jsx'
 import { Calendar, CheckCircle } from 'lucide-react'
 
-const SPECIALTIES = ['Medicina General', 'Cardiología', 'Pediatría', 'Dermatología', 'Neurología']
-
 export default function AppointmentPage() {
   const { patientId } = useAuth()
+  const [specialties, setSpecialties] = useState([])
   const [specialty, setSpecialty] = useState('')
   const [doctors, setDoctors] = useState([])
   const [selectedDoctor, setSelectedDoctor] = useState('')
   const [selectedSlot, setSelectedSlot] = useState('')
   const [date, setDate] = useState('')
+  const [loadingSpecialties, setLoadingSpecialties] = useState(true)
   const [loadingDoctors, setLoadingDoctors] = useState(false)
   const [loadingSubmit, setLoadingSubmit] = useState(false)
   const [error, setError] = useState(null)
   const [success, setSuccess] = useState(null)
+
+  useEffect(() => {
+    configApi.getSpecialties()
+      .then(setSpecialties)
+      .catch(err => setError(err.message))
+      .finally(() => setLoadingSpecialties(false))
+  }, [])
 
   useEffect(() => {
     if (!specialty) return
@@ -65,17 +73,20 @@ export default function AppointmentPage() {
       <AlertMessage type="error" message={error} onClose={() => setError(null)} />
       <AlertMessage type="success" message={success} onClose={() => setSuccess(null)} />
 
-      <div className="bg-white rounded-xl shadow p-6 mt-4">
-        <form onSubmit={handleSubmit} className="space-y-5">
+      {loadingSpecialties ? (
+        <LoadingSpinner message="Cargando especialidades..." />
+      ) : (
+        <div className="bg-white rounded-xl shadow p-6 mt-4">
+          <form onSubmit={handleSubmit} className="space-y-5">
 
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Especialidad</label>
-            <select value={specialty} onChange={e => setSpecialty(e.target.value)} required
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-              <option value="">Seleccionar especialidad</option>
-              {SPECIALTIES.map(s => <option key={s} value={s}>{s}</option>)}
-            </select>
-          </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Especialidad</label>
+              <select value={specialty} onChange={e => setSpecialty(e.target.value)} required
+                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="">Seleccionar especialidad</option>
+                {specialties.map(s => <option key={s} value={s}>{s}</option>)}
+              </select>
+            </div>
 
           {loadingDoctors && <LoadingSpinner message="Buscando médicos disponibles..." />}
 
@@ -127,6 +138,7 @@ export default function AppointmentPage() {
           </button>
         </form>
       </div>
+      )}
     </div>
   )
 }

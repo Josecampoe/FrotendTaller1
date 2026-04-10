@@ -1,14 +1,16 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext.jsx'
+import configApi from '../api/ConfigApi.js'
 import { Stethoscope } from 'lucide-react'
 import AlertMessage from '../components/AlertMessage.jsx'
-
-const BLOOD_TYPES = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-']
+import LoadingSpinner from '../components/LoadingSpinner.jsx'
 
 export default function RegisterPage() {
   const { register } = useAuth()
   const navigate = useNavigate()
+  const [bloodTypes, setBloodTypes] = useState([])
+  const [loadingBloodTypes, setLoadingBloodTypes] = useState(true)
   const [form, setForm] = useState({
     firstName: '',
     lastName: '',
@@ -22,6 +24,13 @@ export default function RegisterPage() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
   const [success, setSuccess] = useState(false)
+
+  useEffect(() => {
+    configApi.getBloodTypes()
+      .then(setBloodTypes)
+      .catch(err => setError(err.message))
+      .finally(() => setLoadingBloodTypes(false))
+  }, [])
 
   const handleChange = (e) => {
     setError(null)
@@ -57,7 +66,10 @@ export default function RegisterPage() {
         <AlertMessage type="error" message={error} onClose={() => setError(null)} />
         <AlertMessage type="success" message={success ? 'Registro exitoso. Redirigiendo...' : null} />
 
-        <form onSubmit={handleSubmit} className="mt-4 grid grid-cols-2 gap-4">
+        {loadingBloodTypes ? (
+          <LoadingSpinner message="Cargando formulario..." />
+        ) : (
+          <form onSubmit={handleSubmit} className="mt-4 grid grid-cols-2 gap-4">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Nombre</label>
             <input name="firstName" value={form.firstName} onChange={handleChange} required
@@ -93,7 +105,7 @@ export default function RegisterPage() {
             <select name="bloodType" value={form.bloodType} onChange={handleChange} required
               className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
               <option value="">Seleccionar</option>
-              {BLOOD_TYPES.map(bt => <option key={bt} value={bt}>{bt}</option>)}
+              {bloodTypes.map(bt => <option key={bt} value={bt}>{bt}</option>)}
             </select>
           </div>
           <div className="col-span-2">
@@ -108,6 +120,7 @@ export default function RegisterPage() {
             </button>
           </div>
         </form>
+        )}
 
         <p className="text-center text-sm text-gray-500 mt-4">
           ¿Ya tienes cuenta?{' '}

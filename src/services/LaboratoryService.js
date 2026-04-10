@@ -1,10 +1,9 @@
 import laboratoryApi from '../api/LaboratoryApi.js'
-
-const AVAILABLE_EXAMS = ['complete_blood_count', 'blood_glucose', 'lipid_profile']
+import configApi from '../api/ConfigApi.js'
 
 class LaboratoryService {
-  getAvailableExams() {
-    return AVAILABLE_EXAMS
+  async getAvailableExams() {
+    return configApi.getAvailableExams()
   }
 
   async requestExams(patientId, selectedExams) {
