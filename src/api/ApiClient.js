@@ -20,7 +20,7 @@ class ApiClient {
     this.client.interceptors.response.use(
       (response) => response.data,
       (error) => {
-        const message = error.response?.data?.message || 'Error de conexión con el servidor'
+        const message = error.response?.data?.message || 'Server connection error'
         return Promise.reject(new Error(message))
       }
     )
