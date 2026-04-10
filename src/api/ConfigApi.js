@@ -2,15 +2,15 @@ import apiClient from './ApiClient.js'
 
 class ConfigApi {
   async getSpecialties() {
-    return apiClient.get('/api/clinica/especialidades')
+    return apiClient.get('/api/clinic/specialties')
   }
 
   async getBloodTypes() {
-    return apiClient.get('/api/clinica/tipos-sangre')
+    return apiClient.get('/api/clinic/blood-types')
   }
 
   async getAvailableExams() {
-    return apiClient.get('/api/clinica/examenes-disponibles')
+    return apiClient.get('/api/clinic/available-exams')
   }
 }
 

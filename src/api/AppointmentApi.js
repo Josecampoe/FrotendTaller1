@@ -4,12 +4,12 @@ import { Doctor } from '../models/Doctor.js'
 
 class AppointmentApi {
   async getDoctorsBySpecialty(specialty) {
-    const data = await apiClient.get('/api/clinica/medicos', { especialidad: specialty })
+    const data = await apiClient.get('/api/clinic/doctors', { specialty })
     return data.map(d => Doctor.fromApi(d))
   }
 
   async scheduleAppointment(patientId, specialty, doctorId, date, time) {
-    const data = await apiClient.post('/api/clinica/cita', {
+    const data = await apiClient.post('/api/clinic/appointment', {
       patientId,
       specialty,
       doctorId,
@@ -20,7 +20,7 @@ class AppointmentApi {
   }
 
   async cancelAppointment(appointmentId) {
-    return apiClient.delete(`/api/clinica/cita/${appointmentId}`)
+    return apiClient.delete(`/api/clinic/appointment/${appointmentId}`)
   }
 }
 

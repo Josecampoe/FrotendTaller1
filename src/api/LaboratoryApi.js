@@ -3,7 +3,7 @@ import { LabResult } from '../models/LabResult.js'
 
 class LaboratoryApi {
   async requestExams(patientId, exams) {
-    const data = await apiClient.post('/api/clinica/laboratorio', {
+    const data = await apiClient.post('/api/clinic/laboratory', {
       patientId,
       exams,
     })
